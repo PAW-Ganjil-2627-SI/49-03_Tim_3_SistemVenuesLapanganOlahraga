@@ -79,6 +79,28 @@
             color: #FFFFFF;
         }
 
+        .topbar-links {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-left: auto;
+        }
+
+        .topbar-link {
+            color: var(--mint-100);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 0.45rem 0.7rem;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+        }
+
+        .topbar-link:hover,
+        .topbar-link[aria-current="page"] {
+            background-color: var(--forest-700);
+            color: #FFFFFF;
+        }
+
         .topbar-user {
             display: flex;
             align-items: center;
@@ -354,6 +376,9 @@
     <div class="container">
         <nav class="topbar" aria-label="Navigasi utama">
             <a class="topbar-brand" href="{{ route('alat.index') }}">Rental Alat Olahraga</a>
+            <div class="topbar-links">
+                <a class="topbar-link" href="{{ route('lapangan.index') }}">Lapangan &amp; Area</a>
+            </div>
             @auth
             <div class="topbar-user">
                 <span>Login sebagai: <strong>{{ auth()->user()->name }}</strong></span>

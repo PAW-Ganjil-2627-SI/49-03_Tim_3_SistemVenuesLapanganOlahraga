@@ -10,6 +10,9 @@
     <nav class="site-nav" aria-label="Navigasi utama">
         <div class="site-nav-inner">
             <a class="site-nav-brand" href="{{ route('alat.index') }}">Rental Alat Olahraga</a>
+            <div class="site-nav-links">
+                <a class="site-nav-link" href="{{ route('lapangan.index') }}">Lapangan &amp; Area</a>
+            </div>
         </div>
     </nav>
 

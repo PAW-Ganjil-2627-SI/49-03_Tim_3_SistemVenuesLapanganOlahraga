@@ -8,14 +8,19 @@
 </head>
 
 <body>
+    <nav class="site-nav" aria-label="Navigasi utama">
+        <div class="site-nav-inner">
+            <a class="site-nav-brand" href="{{ route('alat.index') }}">Rental Alat Olahraga</a>
+            <div class="site-nav-links">
+                <a class="site-nav-link" href="{{ route('lapangan.index') }}" aria-current="page">Lapangan &amp; Area</a>
+            </div>
+        </div>
+    </nav>
+
     <main class="container">
         <div style="text-align:right; margin-bottom:10px;">
             Login sebagai <strong>{{ auth()->user()->name }}</strong>
-            ({{ auth()->user()->role }})
-            <a href="{{ route('pesanan.index') }}" style="margin:0 8px;">
-                {{ auth()->user()->role === 'admin' ? 'Kelola Pesanan' : 'Pesanan Saya' }}
-            </a>
-            <form method="POST" action="{{ route('logout') }}" style="display:inline;">
+            <form method="POST" action="{{ route('admin.logout') }}" style="display:inline;">
                 @csrf
                 <button type="submit" class="btn-secondary">Logout</button>
             </form>
@@ -38,7 +43,7 @@
             </div>
         @endif
 
-        @if(auth()->user()->role === 'admin')
+        @if(auth()->user()->is_admin)
         <h2>Form Tambah Lapangan</h2>
         <form method="POST" action="{{ route('lapangan.store') }}" class="form-grid">
             @csrf
@@ -108,11 +113,8 @@
                         <th>Ukuran</th>
                         <th>Tarif/Jam</th>
                         <th>Status</th>
-                        @if(auth()->user()->role === 'admin')
+                        @if(auth()->user()->is_admin)
                             <th>Aksi</th>
-                        @endif
-                        @if(auth()->user()->role === 'pelanggan')
-                            <th>Pesan</th>
                         @endif
                     </tr>
                 </thead>
@@ -127,7 +129,7 @@
                         <td>{{ $lapangan->ukuran }}</td>
                         <td>Rp {{ number_format($lapangan->tarif, 0, ',', '.') }}</td>
                         <td>{{ $lapangan->status_fisik }}</td>
-                            @if(auth()->user()->role === 'admin')
+                            @if(auth()->user()->is_admin)
                             <td class="actions">
                                 <a href="{{ route('lapangan.edit', $lapangan->id_lapangan) }}">Edit</a>
                                 <form action="{{ route('lapangan.destroy', $lapangan->id_lapangan) }}" method="POST"
@@ -139,13 +141,6 @@
                             </td>
                             @endif
 
-                            @if(auth()->user()->role === 'pelanggan')
-                            <td>
-                                <form action="{{ route('pesanan.create', $lapangan->id_lapangan) }}" method="GET" class="form-inline">
-                                    <button type="submit" class="btn-primary">Pesan</button>
-                                </form>
-                            </td>
-                            @endif
                     </tr>
                     @empty
                     <tr>

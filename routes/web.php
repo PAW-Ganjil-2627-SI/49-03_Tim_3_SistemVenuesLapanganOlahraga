@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\InstrukturController;
+use App\Http\Controllers\LapanganController;
 use App\Http\Controllers\PenyewaanController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +21,12 @@ Route::middleware('admin')->group(function (): void {
 });
 
 Route::middleware('admin')->group(function (): void {
+    Route::get('/lapangan', [LapanganController::class, 'index'])->name('lapangan.index');
+    Route::post('/lapangan', [LapanganController::class, 'store'])->name('lapangan.store');
+    Route::get('/lapangan/{id}/edit', [LapanganController::class, 'edit'])->name('lapangan.edit');
+    Route::put('/lapangan/{id}', [LapanganController::class, 'update'])->name('lapangan.update');
+    Route::delete('/lapangan/{id}', [LapanganController::class, 'destroy'])->name('lapangan.destroy');
+
     Route::get('/', [InstrukturController::class, 'index'])->name('instruktur.index');
     Route::post('/instruktur', [InstrukturController::class, 'store'])->name('instruktur.store');
     Route::put('/instruktur/{instruktur}', [InstrukturController::class, 'update'])->name('instruktur.update');
