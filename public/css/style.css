@@ -16,6 +16,29 @@ body {
 	background: linear-gradient(135deg, #f3f7f3 0%, #e6efe8 100%);
 }
 
+.site-nav {
+	background: #051f20;
+}
+
+.site-nav-inner {
+	display: flex;
+	width: min(1120px, calc(100% - 40px));
+	min-height: 68px;
+	align-items: center;
+	margin: 0 auto;
+}
+
+.site-nav-brand {
+	color: #daf1de;
+	font-size: 18px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.site-nav-brand:hover {
+	color: #fff;
+}
+
 .page {
 	width: min(1120px, calc(100% - 40px));
 	margin: 0 auto;

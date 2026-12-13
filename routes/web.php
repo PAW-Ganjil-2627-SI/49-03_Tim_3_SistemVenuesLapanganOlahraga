@@ -2,11 +2,22 @@
 
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\InstrukturController;
+use App\Http\Controllers\PenyewaanController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/admin/login', [AdminAuthController::class, 'create'])->name('admin.login');
 Route::post('/admin/login', [AdminAuthController::class, 'store'])->middleware('throttle:6,1')->name('admin.login.store');
 Route::post('/admin/logout', [AdminAuthController::class, 'destroy'])->middleware('admin')->name('admin.logout');
+
+Route::get('/alat', [PenyewaanController::class, 'ketersediaan'])->name('alat.index');
+Route::get('/sewa/create', [PenyewaanController::class, 'create'])->name('sewa.create');
+Route::post('/sewa', [PenyewaanController::class, 'store'])->name('sewa.store');
+Route::get('/booking', [PenyewaanController::class, 'index'])->name('booking.index');
+
+Route::middleware('admin')->group(function (): void {
+    Route::put('/booking/{penyewaan}', [PenyewaanController::class, 'update'])->name('booking.update');
+    Route::delete('/booking/{penyewaan}', [PenyewaanController::class, 'destroy'])->name('booking.destroy');
+});
 
 Route::middleware('admin')->group(function (): void {
     Route::get('/', [InstrukturController::class, 'index'])->name('instruktur.index');

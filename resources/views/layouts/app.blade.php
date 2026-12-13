@@ -52,7 +52,7 @@
             padding: 0 1.25rem;
         }
 
-        /* Top Bar Header */
+        /* Navigation */
         .topbar {
             background-color: var(--forest-950);
             color: var(--mint-100);
@@ -67,13 +67,16 @@
             margin-bottom: 1.5rem;
         }
 
-        .topbar-subtitle {
-            font-size: 11px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--sage-400);
-            font-weight: 600;
-            margin-bottom: 0.15rem;
+        .topbar-brand {
+            color: var(--mint-100);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+
+        .topbar-brand:hover {
+            color: #FFFFFF;
         }
 
         .topbar-user {
@@ -349,22 +352,19 @@
 </head>
 <body>
     <div class="container">
-        @auth
-        <header class="topbar">
-            <div>
-                <div class="topbar-subtitle">Sistem Penyewaan Alat Olahraga</div>
-                <div class="topbar-user">
-                    <span>Login sebagai: <strong>{{ auth()->user()->name }}</strong></span>
-                    <span class="role-badge">{{ auth()->user()->role ?? 'user' }}</span>
-                </div>
+        <nav class="topbar" aria-label="Navigasi utama">
+            <a class="topbar-brand" href="{{ route('alat.index') }}">Rental Alat Olahraga</a>
+            @auth
+            <div class="topbar-user">
+                <span>Login sebagai: <strong>{{ auth()->user()->name }}</strong></span>
+                <span class="role-badge">{{ auth()->user()->role ?? 'user' }}</span>
             </div>
-
-            <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+            <form action="{{ route('admin.logout') }}" method="POST" style="margin: 0;">
                 @csrf
                 <button type="submit" class="btn btn-logout">Keluar</button>
             </form>
-        </header>
-        @endauth
+            @endauth
+        </nav>
 
         @if (session('success'))
             <div class="alert-success">{{ session('success') }}</div>

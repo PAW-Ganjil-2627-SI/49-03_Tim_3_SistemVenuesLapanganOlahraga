@@ -40,10 +40,11 @@ class PenyewaanController extends Controller
 
     public function index(Request $request)
     {
-        $isAdmin    = $request->user()->role === 'admin';
-        $baru       = $request->filled('sukses') ? Penyewaan::find($request->sukses) : null;
-        $edit       = ($isAdmin && $request->filled('edit')) ? Penyewaan::find($request->edit) : null;
-        $konfirmasi = ($isAdmin && $request->filled('konfirmasi_hapus')) ? Penyewaan::find($request->konfirmasi_hapus) : null;
+        $isAdmin    = $request->user()?->is_admin ?? false;
+        $bookingId  = $request->session()->get('booking_id');
+        $baru       = $bookingId ? Penyewaan::find($bookingId) : null;
+        $edit       = ($isAdmin && $request->filled('edit')) ? Penyewaan::find($request->input('edit')) : null;
+        $konfirmasi = ($isAdmin && $request->filled('konfirmasi_hapus')) ? Penyewaan::find($request->input('konfirmasi_hapus')) : null;
         $daftar     = $isAdmin ? Penyewaan::orderBy('id', 'desc')->get() : collect();
 
         return view('penyewaan.index', compact('baru', 'edit', 'konfirmasi', 'daftar'));
@@ -57,7 +58,7 @@ class PenyewaanController extends Controller
     public function store(Request $request)
     {
         $p = Penyewaan::create($this->dataTervalidasi($request));
-        return redirect()->route('booking.index', ['sukses' => $p->id]);
+        return redirect()->route('booking.index')->with('booking_id', $p->getKey());
     }
 
     public function update(Request $request, Penyewaan $penyewaan)

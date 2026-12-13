@@ -7,6 +7,12 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
+    <nav class="site-nav" aria-label="Navigasi utama">
+        <div class="site-nav-inner">
+            <a class="site-nav-brand" href="{{ route('alat.index') }}">Rental Alat Olahraga</a>
+        </div>
+    </nav>
+
     <main class="page">
         <header class="page-header">
             <p class="eyebrow">Mitra Venue</p>
