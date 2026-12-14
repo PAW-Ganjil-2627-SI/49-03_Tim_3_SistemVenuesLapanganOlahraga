@@ -32,3 +32,6 @@ Route::middleware('admin')->group(function (): void {
     Route::put('/instruktur/{instruktur}', [InstrukturController::class, 'update'])->name('instruktur.update');
     Route::delete('/instruktur/{instruktur}', [InstrukturController::class, 'destroy'])->name('instruktur.destroy');
 });
+Route::get('/api/venues', function () {
+    return \App\Models\Lapangan::all();
+});
