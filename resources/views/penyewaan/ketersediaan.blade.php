@@ -37,10 +37,9 @@
       </table>
     </div>
 
-    @if (! auth()->user() || auth()->user()->role !== 'viewer')
-      <div class="btn-group section-actions">
-        <a href="{{ route('sewa.create') }}" class="button primary">Lanjut ke Form Sewa</a>
-      </div>
-    @endif
+    <div class="btn-group section-actions">
+      <a href="{{ route('sewa.create') }}" class="button primary">Lanjut ke Form Sewa</a>
+      <a href="{{ route('instruktur.index') }}" class="button secondary">Daftar Instruktur</a>
+    </div>
   </section>
 @endsection
