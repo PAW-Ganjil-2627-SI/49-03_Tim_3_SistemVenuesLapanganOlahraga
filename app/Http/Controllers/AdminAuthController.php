@@ -50,7 +50,7 @@ class AdminAuthController extends Controller
                 ->withInput($request->only('login'));
         }
 
-        return redirect()->intended(route('instruktur.index'));
+        return redirect()->intended(route('lapangan.index'));
     }
 
     public function destroy(Request $request): RedirectResponse
