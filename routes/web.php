@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\InstrukturController;
 use App\Http\Controllers\LapanganController;
 use App\Http\Controllers\PenyewaanController;
+use App\Http\Controllers\Api\LapanganApiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/admin/login', [AdminAuthController::class, 'create'])->name('admin.login');
@@ -34,4 +35,12 @@ Route::middleware('admin')->group(function (): void {
 });
 Route::get('/api/venues', function () {
     return \App\Models\Lapangan::all();
+});
+
+Route::prefix('api')->group(function () {
+    Route::get('/lapangan', [LapanganApiController::class, 'index']);
+    Route::get('/lapangan/{id}', [LapanganApiController::class, 'show']);
+    Route::post('/lapangan', [LapanganApiController::class, 'store']);
+    Route::put('/lapangan/{id}', [LapanganApiController::class, 'update']);
+    Route::delete('/lapangan/{id}', [LapanganApiController::class, 'destroy']);
 });
