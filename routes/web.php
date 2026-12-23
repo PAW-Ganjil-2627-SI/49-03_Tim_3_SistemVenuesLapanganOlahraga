@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\Api\InstrukturApiController;
 use App\Http\Controllers\InstrukturController;
 use App\Http\Controllers\LapanganController;
 use App\Http\Controllers\PenyewaanController;
@@ -39,6 +40,20 @@ Route::get('/api/venues', function () {
 });
 
 Route::prefix('api')->group(function () {
+    Route::prefix('instruktur')->name('api.instruktur.')->group(function (): void {
+        Route::middleware('records.view')->group(function (): void {
+            Route::get('/', [InstrukturApiController::class, 'index'])->name('index');
+            Route::get('/{id}', [InstrukturApiController::class, 'show'])->name('show');
+        });
+
+        Route::middleware('admin')->group(function (): void {
+            Route::post('/', [InstrukturApiController::class, 'store'])->name('store');
+            Route::put('/{id}', [InstrukturApiController::class, 'update'])->name('update');
+            Route::patch('/{id}', [InstrukturApiController::class, 'update'])->name('patch');
+            Route::delete('/{id}', [InstrukturApiController::class, 'destroy'])->name('destroy');
+        });
+    });
+
     Route::get('/lapangan', [LapanganApiController::class, 'index']);
     Route::get('/lapangan/{id}', [LapanganApiController::class, 'show']);
     Route::post('/lapangan', [LapanganApiController::class, 'store']);

@@ -11,10 +11,26 @@ class EnsureAdmin
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->user()) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Unauthenticated.',
+                ], 401);
+            }
+
             return redirect()->guest(route('admin.login'));
         }
 
-        abort_unless($request->user()->is_admin, 403);
+        if (! $request->user()->is_admin) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Forbidden.',
+                ], 403);
+            }
+
+            abort(403);
+        }
 
         return $next($request);
     }

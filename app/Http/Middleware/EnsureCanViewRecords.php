@@ -13,10 +13,26 @@ class EnsureCanViewRecords
         $user = $request->user();
 
         if (! $user) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Unauthenticated.',
+                ], 401);
+            }
+
             return redirect()->guest(route('admin.login'));
         }
 
-        abort_unless($user->is_admin || $user->role === 'viewer', 403);
+        if (! $user->is_admin && $user->role !== 'viewer') {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Forbidden.',
+                ], 403);
+            }
+
+            abort(403);
+        }
 
         return $next($request);
     }
