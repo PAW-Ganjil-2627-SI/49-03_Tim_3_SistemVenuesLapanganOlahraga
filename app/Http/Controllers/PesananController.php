@@ -86,10 +86,11 @@ class PesananController extends Controller
         return back()->with('success', 'Status pesanan diperbarui.');
     }
 
-    public function batal(Pesanan $pesanan)
+   public function batal(Pesanan $pesanan)
     {
-        abort_unless($pesanan->user_id === auth()->id() && $pesanan->status === 'menunggu', 403);
+        abort_unless($pesanan->user_id === auth()->id() && in_array($pesanan->status, ['menunggu', 'disetujui']), 403);
         $pesanan->update(['status' => 'dibatalkan']);
         return back()->with('success', 'Pesanan dibatalkan.');
     }
+
 }

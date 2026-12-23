@@ -8,7 +8,7 @@
 </head>
 <body>
     <main class="container">
-        <h1>{{ auth()->user()->role === 'admin' ? 'Kelola Pesanan' : 'Pesanan Saya' }}</h1>
+        <h1>{{ auth()->user()->is_admin ? 'Kelola Pesanan' : 'Pesanan Saya' }}</h1>
         <p><a href="{{ route('lapangan.index') }}">&larr; Kembali ke daftar lapangan</a></p>
 
         @if(session('success'))
@@ -20,7 +20,7 @@
                 <thead>
                     <tr>
                         <th>No</th>
-                        @if(auth()->user()->role === 'admin')<th>Pelanggan</th>@endif
+                        @if(auth()->user()->is_admin)<th>Pelanggan</th>@endif
                         <th>Lapangan</th>
                         <th>Tanggal</th>
                         <th>Jam</th>
@@ -33,24 +33,40 @@
                     @forelse($data_pesanan as $p)
                     <tr>
                         <td>{{ $loop->iteration }}</td>
-                        @if(auth()->user()->role === 'admin')<td>{{ $p->user->name }}</td>@endif
+                        @if(auth()->user()->is_admin)<td>{{ $p->user->name }}</td>@endif
                         <td>{{ $p->lapangan->nama_lapangan ?? $p->id_lapangan }}</td>
                         <td>{{ \Carbon\Carbon::parse($p->tanggal)->format('d/m/Y') }}</td>
                         <td>{{ substr($p->jam_mulai, 0, 5) }} - {{ substr($p->jam_selesai, 0, 5) }}</td>
                         <td>Rp {{ number_format($p->total_harga, 0, ',', '.') }}</td>
-                        <td>{{ ucfirst($p->status) }}</td>
                         <td>
-                            @if(auth()->user()->role === 'admin')
-                                <form method="POST" action="{{ route('pesanan.status', $p) }}" class="form-inline">
-                                    @csrf
-                                    @method('PATCH')
-                                    <select name="status">
-                                        @foreach(['menunggu','disetujui','ditolak','selesai'] as $s)
-                                            <option value="{{ $s }}" {{ $p->status === $s ? 'selected' : '' }}>{{ ucfirst($s) }}</option>
-                                        @endforeach
-                                    </select>
-                                    <button type="submit" class="btn-primary">Simpan</button>
-                                </form>
+                            @if($p->status === 'disetujui')
+                                Pesanan disetujui
+                            @elseif($p->status === 'ditolak' || $p->status === 'dibatalkan')
+                                Pesanan dibatalkan
+                            @else
+                                {{ ucfirst($p->status) }}
+                            @endif
+                        </td>
+                        <td>
+                            @if(auth()->user()->is_admin)
+                                @if($p->status === 'menunggu')
+                                    <form method="POST" action="{{ route('pesanan.status', $p) }}" class="form-inline" style="display:inline;">
+                                        @csrf
+                                        @method('PATCH')
+                                        <input type="hidden" name="status" value="disetujui">
+                                        <button type="submit" class="btn-primary">Setujui</button>
+                                    </form>
+
+                                    <form method="POST" action="{{ route('pesanan.status', $p) }}" class="form-inline" style="display:inline;"
+                                          onsubmit="return confirm('Batalkan pesanan ini?')">
+                                        @csrf
+                                        @method('PATCH')
+                                        <input type="hidden" name="status" value="ditolak">
+                                        <button type="submit" class="btn-hapus">Batalkan</button>
+                                    </form>
+                                @else
+                                    -
+                                @endif
                             @elseif($p->status === 'menunggu')
                                 <form method="POST" action="{{ route('pesanan.batal', $p) }}" class="form-inline"
                                       onsubmit="return confirm('Batalkan pesanan ini?')">

@@ -25,8 +25,9 @@ Route::middleware('records.view')->group(function (): void {
     Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/create/{id}', [PesananController::class, 'create'])->name('pesanan.create');
     Route::post('/pesanan/{id}', [PesananController::class, 'store'])->name('pesanan.store');
-    Route::patch('/pesanan/{pesanan}/status', [PesananController::class, 'updateStatus'])->name('pesanan.updateStatus');
+    Route::patch('/pesanan/{pesanan}/status', [PesananController::class, 'updateStatus'])->name('pesanan.status');
     Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])->name('pesanan.batal');
+    
 });
 
 Route::middleware('admin')->group(function (): void {
