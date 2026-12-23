@@ -15,7 +15,7 @@ class PesananController extends Controller
         $user = auth()->user();
         $query = Pesanan::with(['lapangan', 'user'])->latest();
 
-        if ($user->role !== 'admin') {
+        if (! $user->is_admin && $user->role !== 'admin'){
             $query->where('user_id', $user->id);
         }
 
@@ -24,7 +24,7 @@ class PesananController extends Controller
 
     public function create(string $id)
     {
-        abort_unless(auth()->user()->role === 'pelanggan', 403);
+        abort_unless(! auth()->user()->is_admin, 403);
 
         $lapangan = Lapangan::where('id_lapangan', $id)
             ->where('status_fisik', 'Baik')
@@ -35,7 +35,7 @@ class PesananController extends Controller
 
     public function store(Request $request, string $id)
     {
-        abort_unless(auth()->user()->role === 'pelanggan', 403);
+        abort_unless(! auth()->user()->is_admin, 403);
 
         $lapangan = Lapangan::where('id_lapangan', $id)
             ->where('status_fisik', 'Baik')

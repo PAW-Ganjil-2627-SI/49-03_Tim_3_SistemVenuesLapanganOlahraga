@@ -2,10 +2,11 @@
 
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\Api\InstrukturApiController;
+use App\Http\Controllers\Api\LapanganApiController;
 use App\Http\Controllers\InstrukturController;
 use App\Http\Controllers\LapanganController;
 use App\Http\Controllers\PenyewaanController;
-use App\Http\Controllers\Api\LapanganApiController;
+use App\Http\Controllers\PesananController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/admin/login', [AdminAuthController::class, 'create'])->name('admin.login');
@@ -20,6 +21,12 @@ Route::get('/booking', [PenyewaanController::class, 'index'])->name('booking.ind
 Route::middleware('records.view')->group(function (): void {
     Route::get('/lapangan', [LapanganController::class, 'index'])->name('lapangan.index');
     Route::get('/', [InstrukturController::class, 'index'])->name('instruktur.index');
+
+    Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
+    Route::get('/pesanan/create/{id}', [PesananController::class, 'create'])->name('pesanan.create');
+    Route::post('/pesanan/{id}', [PesananController::class, 'store'])->name('pesanan.store');
+    Route::patch('/pesanan/{pesanan}/status', [PesananController::class, 'updateStatus'])->name('pesanan.updateStatus');
+    Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])->name('pesanan.batal');
 });
 
 Route::middleware('admin')->group(function (): void {
@@ -35,6 +42,7 @@ Route::middleware('admin')->group(function (): void {
     Route::put('/instruktur/{instruktur}', [InstrukturController::class, 'update'])->name('instruktur.update');
     Route::delete('/instruktur/{instruktur}', [InstrukturController::class, 'destroy'])->name('instruktur.destroy');
 });
+
 Route::get('/api/venues', function () {
     return \App\Models\Lapangan::all();
 });

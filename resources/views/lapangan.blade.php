@@ -17,6 +17,12 @@
             <p>Informasi area dan fasilitas lapangan olahraga.</p>
         </header>
 
+        <div style="margin-bottom: 16px;">
+            <a href="{{ route('pesanan.index') }}" class="button secondary">
+                {{ auth()->user()->is_admin ? 'Kelola Pesanan' : 'Pesanan Saya' }}
+            </a>
+        </div>
+
         @if (session('success'))
             <p class="message success">{{ session('success') }}</p>
         @endif
@@ -109,9 +115,7 @@
                             <th>Ukuran</th>
                             <th>Tarif/Jam</th>
                             <th>Status</th>
-                            @if (auth()->user()->is_admin)
-                                <th>Aksi</th>
-                            @endif
+                            <th>{{ auth()->user()->is_admin ? 'Aksi' : 'Pesan' }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -124,6 +128,7 @@
                                 <td>{{ $lapangan->ukuran }}</td>
                                 <td>Rp{{ number_format($lapangan->tarif, 0, ',', '.') }}</td>
                                 <td>{{ $lapangan->status_fisik }}</td>
+
                                 @if (auth()->user()->is_admin)
                                     <td class="actions">
                                         <a class="button small secondary" href="{{ route('lapangan.edit', $lapangan->id_lapangan) }}">Edit</a>
@@ -134,11 +139,17 @@
                                             <button type="submit" class="button small danger">Hapus</button>
                                         </form>
                                     </td>
+                                @else
+                                    <td>
+                                        <a class="button small primary" href="{{ route('pesanan.create', $lapangan->id_lapangan) }}">
+                                            Pesan
+                                        </a>
+                                    </td>
                                 @endif
                             </tr>
                         @empty
                             <tr>
-                                <td class="empty-state" colspan="{{ auth()->user()->is_admin ? 8 : 7 }}">Belum ada data lapangan.</td>
+                                <td class="empty-state" colspan="8">Belum ada data lapangan.</td>
                             </tr>
                         @endforelse
                     </tbody>

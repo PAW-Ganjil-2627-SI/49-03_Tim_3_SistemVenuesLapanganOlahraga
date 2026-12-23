@@ -26,6 +26,13 @@
 
         <form method="POST" action="{{ route('pesanan.store', $lapangan->id_lapangan) }}">
             @csrf
+
+            <label>Nama Penyewa</label>
+            <input type="text" name="nama_penyewa" value="{{ old('nama_penyewa', auth()->user()->name) }}" required>
+
+            <label>No. HP</label>
+            <input type="text" name="no_hp" value="{{ old('no_hp') }}" placeholder="Contoh: 08123456789" required>
+
             <label>Tanggal</label>
             <input type="date" name="tanggal" value="{{ old('tanggal') }}" min="{{ date('Y-m-d') }}" required>
 

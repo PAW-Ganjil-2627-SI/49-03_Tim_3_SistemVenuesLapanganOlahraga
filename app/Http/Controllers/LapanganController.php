@@ -27,6 +27,10 @@ class LapanganController extends Controller
             });
         }
 
+        if (auth()->user()->role === 'pelanggan') {
+            $query->where('status_fisik', 'Baik');
+        }
+
         return view('lapangan', [
             'data_lapangan' => $query->get(),
             'jenis_lantai'  => $this->jenisLantai,
