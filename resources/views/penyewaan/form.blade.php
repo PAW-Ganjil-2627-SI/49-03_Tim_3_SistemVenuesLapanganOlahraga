@@ -2,13 +2,14 @@
 @section('title', 'Form Sewa Alat')
 
 @section('content')
-  <a href="{{ route('alat.index') }}" class="btn">&larr; Kembali ke Daftar Alat</a>
-
-  <h1>Form Sewa Perlengkapan Olahraga</h1>
-  <p>Silakan isi data pemesan dan pilih perlengkapan yang ingin disewa</p>
+  <header class="page-header">
+    <p class="eyebrow">Penyewaan</p>
+    <h1>Form Sewa Perlengkapan Olahraga</h1>
+    <p>Isi data pemesan dan pilih perlengkapan yang ingin disewa.</p>
+  </header>
 
   @if ($errors->any())
-    <div class="error">
+    <div class="message error">
       <ul>
         @foreach ($errors->all() as $e)
           <li>{{ $e }}</li>
@@ -17,9 +18,14 @@
     </div>
   @endif
 
-  <form action="{{ route('sewa.store') }}" method="POST">
-    @csrf
-    @include('penyewaan.fields', ['penyewaan' => null])
-    <input type="submit" value="Konfirmasi dan Bayar">
-  </form>
+  <section class="panel">
+    <form action="{{ route('sewa.store') }}" method="POST">
+      @csrf
+      @include('penyewaan.fields', ['penyewaan' => null])
+      <div class="form-actions">
+        <button class="button primary" type="submit">Konfirmasi dan Bayar</button>
+        <a href="{{ route('alat.index') }}" class="button secondary">Kembali ke Perlengkapan</a>
+      </div>
+    </form>
+  </section>
 @endsection

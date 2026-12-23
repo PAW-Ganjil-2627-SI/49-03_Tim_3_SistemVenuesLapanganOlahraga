@@ -75,6 +75,14 @@ h2 {
 	margin-bottom: 20px;
 }
 
+.page-actions {
+	margin-bottom: 20px;
+}
+
+.section-actions {
+	margin-top: 18px;
+}
+
 .entry-form {
 	align-items: end;
 	flex-wrap: wrap;
@@ -101,9 +109,46 @@ input {
 	font-weight: 400;
 }
 
-input:focus {
+select,
+textarea {
+	width: 100%;
+	min-height: 42px;
+	padding: 9px 11px;
+	border: 1px solid #aabbb0;
+	border-radius: 3px;
+	background: #fff;
+	color: #20332a;
+	font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
 	border-color: #24734a;
 	outline: 3px solid #24734a2b;
+}
+
+.form-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+	gap: 18px;
+}
+
+.form-section + .form-section {
+	margin-top: 28px;
+}
+
+.form-section-title {
+	margin-bottom: 16px;
+	color: #244b32;
+	font-size: 17px;
+}
+
+.form-actions {
+	display: flex;
+	align-items: end;
+	flex-wrap: wrap;
+	gap: 10px;
 }
 
 .button {
