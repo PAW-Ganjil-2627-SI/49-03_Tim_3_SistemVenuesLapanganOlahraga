@@ -15,7 +15,7 @@ class AdminAuthenticationTest extends TestCase
     {
         $this->get(route('admin.login'))
             ->assertOk()
-            ->assertSee('Login Admin')
+            ->assertSee('Login')
             ->assertSee('Username atau email');
     }
 

@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/site-navigation.css') }}">
 
     <style>
         :root {
@@ -50,75 +51,6 @@
             max-width: 1200px;
             margin: 1.75rem auto;
             padding: 0 1.25rem;
-        }
-
-        /* Navigation */
-        .topbar {
-            background-color: var(--forest-950);
-            color: var(--mint-100);
-            border-radius: var(--radius-lg);
-            padding: 1rem 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            box-shadow: var(--shadow-soft);
-            margin-bottom: 1.5rem;
-        }
-
-        .topbar-brand {
-            color: var(--mint-100);
-            font-size: 1.1rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            text-decoration: none;
-        }
-
-        .topbar-brand:hover {
-            color: #FFFFFF;
-        }
-
-        .topbar-links {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            margin-left: auto;
-        }
-
-        .topbar-link {
-            color: var(--mint-100);
-            font-size: 13px;
-            font-weight: 600;
-            padding: 0.45rem 0.7rem;
-            border-radius: var(--radius-sm);
-            text-decoration: none;
-        }
-
-        .topbar-link:hover,
-        .topbar-link[aria-current="page"] {
-            background-color: var(--forest-700);
-            color: #FFFFFF;
-        }
-
-        .topbar-user {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-size: 14px;
-            color: #FFFFFF;
-        }
-
-        .role-badge {
-            background-color: var(--forest-700);
-            color: var(--mint-100);
-            border: 1px solid var(--sage-400);
-            font-size: 11px;
-            font-weight: 600;
-            padding: 0.15rem 0.6rem;
-            border-radius: 999px;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
         }
 
         .main-panel {
@@ -373,24 +305,9 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <nav class="topbar" aria-label="Navigasi utama">
-            <a class="topbar-brand" href="{{ route('alat.index') }}">Rental Alat Olahraga</a>
-            <div class="topbar-links">
-                <a class="topbar-link" href="{{ route('lapangan.index') }}">Lapangan &amp; Area</a>
-            </div>
-            @auth
-            <div class="topbar-user">
-                <span>Login sebagai: <strong>{{ auth()->user()->name }}</strong></span>
-                <span class="role-badge">{{ auth()->user()->role ?? 'user' }}</span>
-            </div>
-            <form action="{{ route('admin.logout') }}" method="POST" style="margin: 0;">
-                @csrf
-                <button type="submit" class="btn btn-logout">Keluar</button>
-            </form>
-            @endauth
-        </nav>
+    @include('partials.site-navigation')
 
+    <div class="container">
         @if (session('success'))
             <div class="alert-success">{{ session('success') }}</div>
         @endif

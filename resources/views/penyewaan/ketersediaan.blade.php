@@ -24,5 +24,7 @@
   </table>
 
   <br>
-  <a href="{{ route('sewa.create') }}" class="btn">Lanjut ke Form Sewa</a>
+  @if (! auth()->user() || auth()->user()->role !== 'viewer')
+    <a href="{{ route('sewa.create') }}" class="btn">Lanjut ke Form Sewa</a>
+  @endif
 @endsection

@@ -5,16 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Lapangan</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/site-navigation.css') }}">
 </head>
 <body>
-    <nav class="site-nav" aria-label="Navigasi utama">
-        <div class="site-nav-inner">
-            <a class="site-nav-brand" href="{{ route('alat.index') }}">Rental Alat Olahraga</a>
-            <div class="site-nav-links">
-                <a class="site-nav-link" href="{{ route('lapangan.index') }}" aria-current="page">Lapangan &amp; Area</a>
-            </div>
-        </div>
-    </nav>
+    @include('partials.site-navigation')
 
     <main class="container">
         <h1>Edit Lapangan</h1>

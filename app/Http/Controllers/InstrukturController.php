@@ -13,6 +13,8 @@ class InstrukturController extends Controller
 {
     public function index(Request $request): View
     {
+        $isAdmin = $request->user()?->is_admin ?? false;
+
         $filters = $request->validate([
             'nama' => ['nullable', 'string', 'max:120'],
             'lisensi' => ['nullable', 'string', 'max:50'],
@@ -27,13 +29,14 @@ class InstrukturController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        $editingInstructor = $request->filled('edit')
+        $editingInstructor = $isAdmin && $request->filled('edit')
             ? Instruktur::findOrFail((int) $request->query('edit'))
             : null;
 
         return view('instruktur.index', compact(
             'editingInstructor',
             'instructors',
+            'isAdmin',
             'searchLicense',
             'searchName',
         ));

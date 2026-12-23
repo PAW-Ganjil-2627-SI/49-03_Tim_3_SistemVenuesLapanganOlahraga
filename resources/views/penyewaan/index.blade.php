@@ -3,7 +3,9 @@
 
 @section('content')
   <a href="{{ route('alat.index') }}" class="btn">&larr; Daftar Alat</a>
-  <a href="{{ route('sewa.create') }}" class="btn">+ Sewa Baru</a>
+  @if (! $isViewer)
+    <a href="{{ route('sewa.create') }}" class="btn">+ Sewa Baru</a>
+  @endif
 
   <h1>Data Penyewaan Perlengkapan</h1>
 
@@ -80,7 +82,10 @@
     <tr>
       <th>No</th><th>Nama</th><th>No. HP</th><th>Tanggal</th><th>Durasi (jam)</th>
       <th>Raket</th><th>Cock Satuan</th><th>Cock Slop</th><th>Rompi</th><th>Bola/Lain</th>
-      <th>Total Biaya</th><th>Aksi</th>
+      <th>Total Biaya</th>
+      @if ($isAdmin)
+        <th>Aksi</th>
+      @endif
     </tr>
     @foreach ($daftar as $row)
       <tr>
@@ -95,10 +100,12 @@
         <td>{{ $row->rompi }}</td>
         <td>{{ $row->bola }}</td>
         <td>Rp{{ number_format($row->total_biaya, 0, ',', '.') }}</td>
+        @if ($isAdmin)
         <td>
           <a class="aksi" href="{{ route('booking.index', ['edit' => $row->id]) }}">Edit</a> |
           <a class="aksi" href="{{ route('booking.index', ['konfirmasi_hapus' => $row->id]) }}">Hapus</a>
         </td>
+        @endif
       </tr>
     @endforeach
   </table>

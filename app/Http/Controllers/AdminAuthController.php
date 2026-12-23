@@ -11,7 +11,7 @@ class AdminAuthController extends Controller
 {
     public function create(): View|RedirectResponse
     {
-        if (Auth::user()?->is_admin) {
+        if (Auth::user()?->is_admin || Auth::user()?->role === 'viewer') {
             return redirect()->route('instruktur.index');
         }
 
@@ -40,7 +40,7 @@ class AdminAuthController extends Controller
 
         $request->session()->regenerate();
 
-        if (! $request->user()?->is_admin) {
+        if (! $request->user()?->is_admin && $request->user()?->role !== 'viewer') {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();

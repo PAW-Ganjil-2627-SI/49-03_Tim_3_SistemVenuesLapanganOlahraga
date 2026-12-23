@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Admin | Data Instruktur &amp; Coach</title>
+    <title>Login | Data Instruktur &amp; Coach</title>
     <style>
         * { box-sizing: border-box; }
         body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: #f3f5f4; color: #17231d; font: 16px/1.5 system-ui, sans-serif; }
@@ -20,8 +20,8 @@
 </head>
 <body>
     <main>
-        <h1>Login Admin</h1>
-        <p>Masuk untuk menglola data instruktur dan coach.</p>
+        <h1>Login</h1>
+        <p>Masuk untuk melihat atau mengelola data sesuai akses akun.</p>
 
 
 
