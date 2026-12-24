@@ -17,8 +17,8 @@ class ReadOnlyUserAccessTest extends TestCase
     public function test_viewer_can_log_in_and_view_all_three_record_pages(): void
     {
         $viewer = User::factory()->create([
-            'username' => 'UserLogin',
-            'password' => Hash::make('UserLogin123'),
+            'username' => 'User',
+            'password' => Hash::make('User123'),
             'is_admin' => false,
             'role' => 'viewer',
         ]);
@@ -45,8 +45,8 @@ class ReadOnlyUserAccessTest extends TestCase
         ]);
 
         $this->post(route('admin.login.store'), [
-            'login' => 'UserLogin',
-            'password' => 'UserLogin123',
+            'login' => 'User',
+            'password' => 'User123',
         ])->assertRedirect(route('instruktur.index'));
 
         $this->assertAuthenticatedAs($viewer);

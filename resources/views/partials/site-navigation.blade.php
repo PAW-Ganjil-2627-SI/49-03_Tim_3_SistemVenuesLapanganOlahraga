@@ -10,6 +10,13 @@
 
         <div class="site-nav-main">
             <div class="site-nav-links">
+                @if ($isAdmin || $isViewer)
+                    <a class="site-nav-link" href="{{ route('lapangan.index') }}"
+                       @if (request()->routeIs('lapangan.*')) aria-current="page" @endif>
+                        Lapangan &amp; Area
+                    </a>
+                @endif
+
                 <a class="site-nav-link" href="{{ route('alat.index') }}"
                    @if (request()->routeIs('alat.*')) aria-current="page" @endif>
                     Perlengkapan
@@ -26,10 +33,6 @@
                     <a class="site-nav-link" href="{{ route('booking.index') }}"
                        @if (request()->routeIs('booking.*')) aria-current="page" @endif>
                         Penyewaan
-                    </a>
-                    <a class="site-nav-link" href="{{ route('lapangan.index') }}"
-                       @if (request()->routeIs('lapangan.*')) aria-current="page" @endif>
-                        Lapangan &amp; Area
                     </a>
                     <a class="site-nav-link" href="{{ route('instruktur.index') }}"
                        @if (request()->routeIs('instruktur.*')) aria-current="page" @endif>

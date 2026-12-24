@@ -13,10 +13,10 @@
   </header>
 
   <div class="btn-group page-actions">
+    <a href="{{ route('lapangan.index') }}" class="button secondary">Lapangan &amp; Area</a>
     <a href="{{ route('alat.index') }}" class="button secondary">Perlengkapan</a>
     <a href="{{ route('sewa.create') }}" class="button primary">+ Sewa Baru</a>
     <a href="{{ route('instruktur.index') }}" class="button secondary">Instruktur</a>
-    <a href="{{ route('lapangan.index') }}" class="button secondary">Lapangan &amp; Area</a>
   </div>
 
   @if (session('pesan'))

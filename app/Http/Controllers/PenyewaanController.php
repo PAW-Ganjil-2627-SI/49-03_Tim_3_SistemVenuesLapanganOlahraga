@@ -60,9 +60,10 @@ class PenyewaanController extends Controller
     {
         $p = Penyewaan::create($this->dataTervalidasi($request));
 
+        $request->session()->put('booking_id', $p->getKey());
+
         return redirect()
             ->route('booking.index')
-            ->with('booking_id', $p->getKey())
             ->with('pesan', 'Booking berhasil disimpan. Silakan lanjutkan konfirmasi pembayaran.');
     }
 

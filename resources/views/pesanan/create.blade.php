@@ -1,50 +1,54 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pesan Lapangan</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-</head>
-<body>
-    <main class="container">
-        <h1>Pesan Lapangan</h1>
-        <p class="intro">
-            {{ $lapangan->nama_lapangan }} ({{ $lapangan->id_lapangan }}) -
-            Rp {{ number_format($lapangan->tarif, 0, ',', '.') }} / jam
-        </p>
+@extends('layouts.app')
+@section('title', 'Pesan Lapangan')
 
-        @if($errors->any())
-            <div class="alert-error">
-                <ul>
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+@section('content')
+  <header class="page-header">
+    <p class="eyebrow">Pemesanan Lapangan</p>
+    <h1>Pesan Lapangan</h1>
+    <p>
+      {{ $lapangan->nama_lapangan }} ({{ $lapangan->id_lapangan }}) &mdash;
+      Rp{{ number_format($lapangan->tarif, 0, ',', '.') }} / jam
+    </p>
+  </header>
 
-        <form method="POST" action="{{ route('pesanan.store', $lapangan->id_lapangan) }}">
-            @csrf
+  @if ($errors->any())
+    <div class="message error" role="alert">
+      <ul>
+        @foreach ($errors->all() as $error)
+          <li>{{ $error }}</li>
+        @endforeach
+      </ul>
+    </div>
+  @endif
 
-            <label>Nama Penyewa</label>
-            <input type="text" name="nama_penyewa" value="{{ old('nama_penyewa', auth()->user()->name) }}" required>
+  <section class="panel">
+    <form method="POST" action="{{ route('pesanan.store', $lapangan->id_lapangan) }}">
+      @csrf
 
-            <label>No. HP</label>
-            <input type="text" name="no_hp" value="{{ old('no_hp') }}" placeholder="Contoh: 08123456789" required>
+      <label for="nama_penyewa">Nama Penyewa</label>
+      <input id="nama_penyewa" type="text" name="nama_penyewa"
+             value="{{ old('nama_penyewa', auth()->user()->name) }}" required>
 
-            <label>Tanggal</label>
-            <input type="date" name="tanggal" value="{{ old('tanggal') }}" min="{{ date('Y-m-d') }}" required>
+      <label for="no_hp">No. HP</label>
+      <input id="no_hp" type="text" name="no_hp"
+             value="{{ old('no_hp') }}" placeholder="Contoh: 08123456789" required>
 
-            <label>Jam Mulai</label>
-            <input type="time" name="jam_mulai" value="{{ old('jam_mulai') }}" required>
+      <label for="tanggal">Tanggal</label>
+      <input id="tanggal" type="date" name="tanggal"
+             value="{{ old('tanggal') }}" min="{{ date('Y-m-d') }}" required>
 
-            <label>Durasi (jam)</label>
-            <input type="number" name="durasi" value="{{ old('durasi', 1) }}" min="1" max="8" required>
+      <label for="jam_mulai">Jam Mulai</label>
+      <input id="jam_mulai" type="time" name="jam_mulai"
+             value="{{ old('jam_mulai') }}" required>
 
-            <button type="submit" class="btn-primary">Pesan Sekarang</button>
-            <a href="{{ route('lapangan.index') }}">Kembali</a>
-        </form>
-    </main>
-</body>
-</html>
+      <label for="durasi">Durasi (jam)</label>
+      <input id="durasi" type="number" name="durasi"
+             value="{{ old('durasi', 1) }}" min="1" max="8" required>
+
+      <div class="btn-group form-actions">
+        <button type="submit" class="button primary">Pesan Sekarang</button>
+        <a href="{{ route('lapangan.index') }}" class="button secondary">Kembali</a>
+      </div>
+    </form>
+  </section>
+@endsection

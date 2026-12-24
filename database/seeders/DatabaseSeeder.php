@@ -36,7 +36,7 @@ class DatabaseSeeder extends Seeder
             ['username' => 'UserLogin'],
             [
                 'name' => 'UserLogin',
-                'email' => 'userlogin@example.com',
+                'email' => 'UserLogin@example.com',
                 'password' => $userPassword,
                 'is_admin' => false,
                 'role' => 'viewer',

@@ -12,7 +12,7 @@
 
     <main class="page">
         <header class="page-header">
-            <p class="eyebrow">Mitra Venue</p>
+            <p class="eyebrow">Telkom Sport Hall</p>
             <h1>Lapangan &amp; Area</h1>
             <p>Informasi area dan fasilitas lapangan olahraga.</p>
         </header>
