@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\Api\InstrukturApiController;
 use App\Http\Controllers\Api\LapanganApiController;
+use App\Http\Controllers\Api\PenyewaanApiController;
 use App\Http\Controllers\InstrukturController;
 use App\Http\Controllers\LapanganController;
 use App\Http\Controllers\PenyewaanController;
@@ -27,7 +28,6 @@ Route::middleware('records.view')->group(function (): void {
     Route::post('/pesanan/{id}', [PesananController::class, 'store'])->name('pesanan.store');
     Route::patch('/pesanan/{pesanan}/status', [PesananController::class, 'updateStatus'])->name('pesanan.status');
     Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])->name('pesanan.batal');
-    
 });
 
 Route::middleware('admin')->group(function (): void {
@@ -60,6 +60,22 @@ Route::prefix('api')->group(function () {
             Route::put('/{id}', [InstrukturApiController::class, 'update'])->name('update');
             Route::patch('/{id}', [InstrukturApiController::class, 'update'])->name('patch');
             Route::delete('/{id}', [InstrukturApiController::class, 'destroy'])->name('destroy');
+        });
+    });
+
+    Route::prefix('penyewaan')->name('api.penyewaan.')->group(function (): void {
+        Route::get('/alat', [PenyewaanApiController::class, 'katalog'])->name('alat');
+
+        Route::middleware('records.view')->group(function (): void {
+            Route::get('/', [PenyewaanApiController::class, 'index'])->name('index');
+            Route::get('/{penyewaan}', [PenyewaanApiController::class, 'show'])->name('show');
+        });
+
+        Route::middleware('admin')->group(function (): void {
+            Route::post('/', [PenyewaanApiController::class, 'store'])->name('store');
+            Route::put('/{penyewaan}', [PenyewaanApiController::class, 'update'])->name('update');
+            Route::patch('/{penyewaan}', [PenyewaanApiController::class, 'update'])->name('patch');
+            Route::delete('/{penyewaan}', [PenyewaanApiController::class, 'destroy'])->name('destroy');
         });
     });
 
